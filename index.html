@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DRM Sample – Video.js</title>
+
+    <!-- Video.js core CSS -->
+    <link
+      href="https://unpkg.com/video.js@8/dist/video-js.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #0b1020;
+        --fg: #e6ecff;
+        --muted: #9aa3b2;
+        --card: #141a33;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Ubuntu, Cantarell, "Helvetica Neue", Arial, "Apple Color Emoji",
+          "Segoe UI Emoji";
+        background: var(--bg);
+        color: var(--fg);
+      }
+      header {
+        padding: 24px;
+        text-align: center;
+      }
+      .card {
+        max-width: 960px;
+        margin: 0 auto 32px;
+        background: var(--card);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      label {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #2a3357;
+        background: #0f1530;
+        color: var(--fg);
+      }
+      code {
+        background: #0f1530;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+      .hint {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .pill {
+        font-size: 12px;
+        background: #0f1530;
+        border: 1px solid #2a3357;
+        padding: 4px 8px;
+        border-radius: 999px;
+        color: var(--muted);
+      }
+      .danger {
+        color: #ffb3b3;
+      }
+      footer {
+        text-align: center;
+        padding: 24px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Video.js DRM Sample</h1>
+      <div class="row" aria-label="about">
+        <span class="pill">HLS + FairPlay (Safari)</span>
+        <span class="pill"
+          >DASH + Widevine / PlayReady (Chrome, Edge, Firefox)</span
+        >
+      </div>
+    </header>
+
+    <main class="card">
+      <!-- Player -->
+      <video
+        id="drmPlayer"
+        class="video-js vjs-big-play-centered"
+        controls
+        preload="auto"
+        playsinline
+        crossorigin="anonymous"
+        style="
+          border-radius: 12px;
+          overflow: hidden;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 16/9;
+        "
+      ></video>
+
+      <div class="grid" style="margin-top: 18px">
+        <div>
+          <label>Runtime status</label>
+          <div id="status" class="hint">Initializing…</div>
+        </div>
+        <div>
+          <label>Detected mode</label>
+          <div id="mode" class="hint">—</div>
+        </div>
+      </div>
+    </main>
+
+    <section class="card">
+      <h3 style="margin-top: 0">Configuration (edit and rebuild)</h3>
+      <div class="grid">
+        <div>
+          <label>HLS (FairPlay on Safari)</label>
+          <div class="hint">
+            <code>HLS_SRC</code> – CBCS-encrypted HLS master playlist
+          </div>
+        </div>
+        <div>
+          <label>DASH (Widevine/PlayReady on Chromium/Firefox/Edge)</label>
+          <div class="hint">
+            <code>DASH_SRC</code> – MPEG-DASH MPD (same content, if available)
+          </div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top: 12px">
+        If you only have HLS, playback will work on Safari (FairPlay). For
+        Chrome/Edge/Firefox you typically need a DASH URL for
+        Widevine/PlayReady.
+      </p>
+    </section>
+
+    <footer>© 1001 — Partner sample. No analytics. No tracking.</footer>
+
+    <!-- Video.js core -->
+    <script src="https://unpkg.com/video.js@8/dist/video.min.js"></script>
+    <!-- EME plugin for Video.js -->
+    <script src="https://unpkg.com/videojs-contrib-eme@3/dist/videojs-contrib-eme.min.js"></script>
+    <!-- DASH support (dash.js + Video.js bridge) -->
+    <script src="https://cdn.jsdelivr.net/npm/dashjs@4/dist/dash.all.min.js"></script>
+    <script src="https://unpkg.com/videojs-contrib-dash@5/dist/videojs-dash.min.js"></script>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
